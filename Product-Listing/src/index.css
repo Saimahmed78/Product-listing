@@ -1,0 +1,112 @@
+:root {
+  --bg-color: #f7f9fc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --border-color: #e2e8f0;
+  --header-bg: #ffffff;
+  --header-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+  --input-bg: #f1f5f9;
+  --input-text: #1e293b;
+  --radius: 16px;
+  --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --border-color: #334155;
+  --header-bg: #1e293b;
+  --header-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+  --input-bg: #334155;
+  --input-text: #f8fafc;
+  --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+  --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Animations */
+@keyframes truck-drive {
+  0% { transform: translateX(-150px); }
+  20% { transform: translateX(0); }
+  80% { transform: translateX(0); }
+  100% { transform: translateX(150px); }
+}
+
+@keyframes drop-box {
+  0% { transform: translateY(-50px) scale(0.5); opacity: 0; }
+  20% { transform: translateY(-50px) scale(0.5); opacity: 0; }
+  40% { transform: translateY(0) scale(1); opacity: 1; }
+  60% { transform: translateY(0) scale(1); opacity: 1; }
+  80% { transform: translateY(0) scale(1); opacity: 0; } /* Disappears into truck */
+  100% { transform: translateY(0) scale(1); opacity: 0; }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.warehouse-svg {
+  width: 200px;
+  height: 150px;
+  position: relative;
+  overflow: visible;
+}
+
+.truck {
+  animation: truck-drive 3s ease-in-out infinite;
+}
+
+.box1 { animation: drop-box 3s ease-in-out infinite; animation-delay: 0.5s; }
+.box2 { animation: drop-box 3s ease-in-out infinite; animation-delay: 0.9s; }
+.box3 { animation: drop-box 3s ease-in-out infinite; animation-delay: 1.3s; }
+
+.loading-text {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
